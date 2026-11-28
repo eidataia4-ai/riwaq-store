@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: riwaq-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: riwaq
+      POSTGRES_USER: riwaq
+      POSTGRES_PASSWORD: riwaq_local_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - riwaq_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riwaq -d riwaq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  riwaq_pgdata:
