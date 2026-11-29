@@ -4,6 +4,7 @@ import { PrismaService } from './prisma/prisma.service';
 
 const hashKey = (value: string) => createHash('sha256').update(value).digest('hex');
 const slugify = (value: string) => value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 55) || 'item';
+const restrictedListingPattern = /(?:\b(?:firearm|gun|ammunition|weapon|knife|taser|pepper spray|narcotic|drug|cannabis|marijuana|alcohol|tobacco|vape|betting|casino|gambling)\b|سلاح|أسلحة|ذخيرة|مخدرات|كحول|خمور|تبغ|سجائر|مراهنات|قمار)/i;
 
 @Controller()
 export class MarketplaceController {
