@@ -115,3 +115,26 @@ button{cursor:pointer}
 .favorite-button.selected{background:var(--green);color:#fff}
 .favorite-button:hover{background:var(--gold);color:var(--green-deep)}
 @media(max-width:600px){.filter-toolbar{align-items:flex-start}.filter-toolbar .filter-row{width:100%}.sort-control{margin-right:auto}.header-actions{gap:6px}.icon-button{padding:8px 9px;font-size:10px}}
+
+
+/* NOVARO general marketplace home */
+.marketplace-visual{height:100%;min-height:430px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#d9c7a5 0,#a98b61 32%,#263d35 72%);color:#fff}
+.marketplace-orbit{position:absolute;border:1px solid #ffffff55;border-radius:50%;width:360px;height:360px}
+.orbit-two{width:490px;height:490px;border-style:dashed}
+.marketplace-core{width:190px;height:190px;border-radius:50%;background:#f4efe4;color:#1d382f;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 55px #0004;z-index:1}
+.marketplace-core b{font-family:Georgia,serif;font-size:78px;line-height:1}
+.marketplace-core span{font-weight:800;letter-spacing:5px;font-size:16px}
+.marketplace-core small{font-size:8px;letter-spacing:2px;margin-top:5px}
+.marketplace-chip{position:absolute;z-index:2;background:#f4efe9;color:#203b32;border-radius:30px;padding:11px 19px;font-size:12px;box-shadow:0 8px 24px #0003}
+.chip-one{top:17%;right:13%}.chip-two{top:28%;left:10%}.chip-three{bottom:22%;right:12%}.chip-four{bottom:13%;left:19%}
+.marketplace-categories{margin-top:18px}
+.marketplace-empty{margin:35px 0 5px;padding:55px 20px;text-align:center;background:#eee9df;border:1px solid #ded5c6;color:var(--green)}
+.marketplace-empty h3{font-size:20px;margin:13px 0 8px}
+.marketplace-empty p{max-width:520px;margin:0 auto;color:#77756d;font-size:12px;line-height:2}
+.empty-market-icon{font-size:42px;color:var(--gold)}
+.marketplace-seller-art{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#b69b70,#294237 68%)}
+.seller-art-card{width:min(78%,360px);padding:38px 25px;background:#f4efe4;color:#203b32;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 55px #0003}
+.seller-art-card span{font-size:10px;letter-spacing:3px;color:#98794d}
+.seller-art-card b{font-size:25px}.seller-art-card small{font-size:11px;color:#777}
+.seller-status{padding:12px;background:#e9e1d3;border-right:3px solid var(--gold);font-size:12px!important}
+@media(max-width:600px){.marketplace-visual{min-height:290px}.marketplace-orbit{width:245px;height:245px}.orbit-two{width:330px;height:330px}.marketplace-core{width:135px;height:135px}.marketplace-core b{font-size:55px}.marketplace-chip{padding:8px 12px;font-size:10px}.marketplace-empty{padding:38px 16px}.marketplace-empty h3{font-size:16px}}
