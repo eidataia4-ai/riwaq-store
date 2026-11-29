@@ -9,7 +9,7 @@ export class AdminController {
   constructor(private readonly prisma: PrismaService) {}
 
   private authorize(key?: string) {
-    const expected = process.env.ADMIN_API_KEY || '';
+    const expected = process.env.ADMIN_PASSWORD || '';
     if (!key || expected.length < 32) throw new UnauthorizedException('مفتاح الإدارة غير مضبوط أو غير صحيح.');
     const a = digest(key);
     const b = digest(expected);
