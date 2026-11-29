@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'رِواق | بيتك يبدأ من هنا',
-  description: 'اكتشف الأثاث والأدوات المنزلية من رِواق.',
+  title: 'نوفارو | بيتك يبدأ من هنا',
+  description: 'اكتشف منتجات متنوعة من متاجر وبائعين متعددين على نوفارو.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
