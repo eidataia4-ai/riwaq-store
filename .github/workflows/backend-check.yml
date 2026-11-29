@@ -29,5 +29,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/backend/package-lock.json
       - run: npm ci
+      - run: npx prisma validate
       - run: npx prisma generate
+      - run: npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/novaro-schema.sql
+      - run: test -s /tmp/novaro-schema.sql
       - run: npm run build
