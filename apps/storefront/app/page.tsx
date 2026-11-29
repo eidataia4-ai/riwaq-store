@@ -30,12 +30,28 @@ export default function HomePage() {
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState<Record<number, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [showFavorites, setShowFavorites] = useState(false);
+  const [sortOrder, setSortOrder] = useState('featured');
 
-  const visibleProducts = useMemo(() => products.filter((product) => {
-    const matchesCategory = activeCategory === 'الكل' || product.category === activeCategory;
-    const matchesSearch = product.name.includes(search.trim());
-    return matchesCategory && matchesSearch;
-  }), [activeCategory, search]);
+  const visibleProducts = useMemo(() => {
+    const filtered = products.filter((product) => {
+      const matchesCategory = activeCategory === 'الكل' || product.category === activeCategory;
+      const matchesSearch = product.name.includes(search.trim());
+      const matchesFavorite = !showFavorites || favorites.includes(product.id);
+      return matchesCategory && matchesSearch && matchesFavorite;
+    });
+    return [...filtered].sort((a, b) => {
+      if (sortOrder === 'price-asc') return a.price - b.price;
+      if (sortOrder === 'price-desc') return b.price - a.price;
+      if (sortOrder === 'name') return a.name.localeCompare(b.name, 'ar');
+      return a.id - b.id;
+    });
+  }, [activeCategory, search, showFavorites, favorites, sortOrder]);
+
+  function toggleFavorite(id: number) {
+    setFavorites((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
 
   const cartItems = products.filter((product) => cart[product.id]);
   const cartCount = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
@@ -55,6 +71,7 @@ export default function HomePage() {
           <a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">منتجاتنا</a><a href="#about">عن رِواق</a>
         </nav>
         <div className="header-actions">
+          <button className="icon-button" aria-label="عرض المفضلة" onClick={() => { setShowFavorites((value) => !value); document.getElementById("products")?.scrollIntoView({ behavior: "smooth" }); }}>المفضلة <span className="cart-count">{favorites.length}</span></button>
           <button className="icon-button" aria-label="فتح السلة" onClick={() => setCartOpen(true)}>السلة <span className="cart-count">{cartCount}</span></button>
         </div>
       </header>
@@ -92,14 +109,14 @@ export default function HomePage() {
 
       <section className="section products-section" id="products">
         <div className="section-heading products-heading"><div><p className="eyebrow">مختارة لك</p><h2>قطع تضيف <em>روحًا</em></h2></div><label className="search-box"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث عن قطعة..." aria-label="ابحث عن منتج" /></label></div>
-        <div className="filter-row">{categories.map((category) => <button key={category} className={activeCategory === category ? 'filter active' : 'filter'} onClick={() => setActiveCategory(category)}>{category}</button>)}</div>
+        <div className="filter-toolbar"><div className="filter-row">{categories.map((category) => <button key={category} className={activeCategory === category ? 'filter active' : 'filter'} onClick={() => { setActiveCategory(category); setShowFavorites(false); }}>{category}</button>)}<button className={showFavorites ? 'filter active' : 'filter'} onClick={() => setShowFavorites((value) => !value)}>♡ المفضلة ({favorites.length})</button></div><label className="sort-control">ترتيب حسب <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)}><option value="featured">المقترحة</option><option value="price-asc">السعر: الأقل أولًا</option><option value="price-desc">السعر: الأعلى أولًا</option><option value="name">الاسم</option></select></label></div>
         <div className="product-grid">
           {visibleProducts.map((product) => <article className="product-card" key={product.id}>
-            <div className="product-image"><img src={product.image} alt={product.name} loading="lazy" />{product.tag && <span className="product-tag">{product.tag}</span>}<button className="quick-add" onClick={() => addToCart(product.id)} aria-label={'أضف ' + product.name + ' إلى السلة'}>+</button></div>
+            <div className="product-image"><img src={product.image} alt={product.name} loading="lazy" />{product.tag && <span className="product-tag">{product.tag}</span>}<button className={favorites.includes(product.id) ? "favorite-button selected" : "favorite-button"} onClick={() => toggleFavorite(product.id)} aria-label={favorites.includes(product.id) ? "إزالة من المفضلة" : "إضافة إلى المفضلة"} aria-pressed={favorites.includes(product.id)}>♡</button><button className="quick-add" onClick={() => addToCart(product.id)} aria-label={'أضف ' + product.name + ' إلى السلة'}>+</button></div>
             <div className="product-info"><p className="product-category">{product.category}</p><h3>{product.name}</h3><div className="product-price"><b>{money(product.price)}</b>{product.oldPrice && <del>{money(product.oldPrice)}</del>}</div></div>
           </article>)}
         </div>
-        {visibleProducts.length === 0 && <p className="empty-state">لا توجد منتجات مطابقة لبحثك حاليًا.</p>}
+        {visibleProducts.length === 0 && <p className="empty-state">{showFavorites ? "لم تضف منتجات إلى المفضلة بعد." : "لا توجد منتجات مطابقة لبحثك حاليًا."}</p>}
         <p className="demo-note">ملاحظة: المنتجات والأسعار المعروضة تجريبية لتوضيح التصميم، وسيتم استبدالها ببيانات المتجر الفعلية عند ربط لوحة الإدارة.</p>
       </section>
 
