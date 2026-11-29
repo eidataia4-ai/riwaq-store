@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'نوفارو | بيتك يبدأ من هنا',
+  title: 'NOVARO | سوقك في مكان واحد',
   description: 'اكتشف منتجات متنوعة من متاجر وبائعين متعددين على نوفارو.',
 };
 
