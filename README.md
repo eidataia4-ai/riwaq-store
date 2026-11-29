@@ -1,7 +1,7 @@
-# رِواق | Riwaq Store
+# NOVARO | نوفارو Marketplace
 
-منصة تجارة إلكترونية للأثاث والأدوات المنزلية:
-- `apps/storefront`: متجر العملاء (Next.js + TypeScript)
+منصة تجارة إلكترونية متعددة البائعين (Multi-Vendor Marketplace):
+- `apps/storefront`: متجر NOVARO للعملاء (Next.js + TypeScript)
 - `apps/admin-mobile`: تطبيق الإدارة (Flutter، Android وiOS)
 - `apps/backend`: واجهة API (NestJS + Prisma + PostgreSQL)
 - `docs`: توثيق المشروع
