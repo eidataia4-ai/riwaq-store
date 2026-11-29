@@ -16,7 +16,12 @@ enum UserRole {
   CUSTOMER
 }
 
-enum VendorStatus {\n  ACTIVE\n  SUSPENDED\n}\n\nenum OrderStatus {
+enum VendorStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum OrderStatus {
   PENDING
   CONFIRMED
   PREPARING
@@ -84,11 +89,26 @@ model Product {
   images      ProductImage[]
   inventory   Inventory[]
   orderItems  OrderItem[]
+  vendorId    String?
+  vendor      Vendor?        @relation(fields: [vendorId], references: [id], onDelete: SetNull)
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
 }
 
-model Vendor {\n  id           String       @id @default(cuid())\n  name         String\n  slug         String       @unique\n  email        String       @unique\n  phone        String?\n  apiKeyHash   String\n  status       VendorStatus @default(ACTIVE)\n  products     Product[]\n  createdAt    DateTime     @default(now())\n  updatedAt    DateTime     @updatedAt\n}\n\nmodel ProductImage {
+model Vendor {
+  id           String       @id @default(cuid())
+  name         String
+  slug         String       @unique
+  email        String       @unique
+  phone        String?
+  apiKeyHash   String
+  status       VendorStatus @default(ACTIVE)
+  products     Product[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model ProductImage {
   id        String  @id @default(cuid())
   url       String
   alt       String?
