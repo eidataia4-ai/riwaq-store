@@ -13,7 +13,7 @@ export class MarketplaceController {
   @Get('products')
   async products() {
     return this.prisma.product.findMany({
-      where: { isPublished: true, OR: [{ vendorId: null }, { vendor: { status: 'ACTIVE' } }] },
+      where: { isPublished: true, isDeleted: false, OR: [{ vendorId: null }, { vendor: { status: 'ACTIVE' } }] },
       include: { category: true, images: { orderBy: { sortOrder: 'asc' } }, vendor: { select: { id: true, name: true, slug: true } } },
       orderBy: { createdAt: 'desc' },
     });
