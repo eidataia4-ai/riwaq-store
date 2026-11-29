@@ -155,3 +155,52 @@ button{cursor:pointer}
 .seller-warning{font-size:11px;color:#8a6c3c;line-height:1.9}
 .product-placeholder{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#e8dfcf,#c9b58f);color:#365044;font-family:Georgia,serif;font-size:28px;letter-spacing:5px}
 @media(max-width:650px){.seller-forms{grid-template-columns:1fr}.seller-form{padding:18px}}
+
+
+/* NOVARO admin control center */
+.admin-shell{min-height:100vh;background:#f4f1e9;color:#203b31;font-family:inherit}
+.admin-top{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ded8ca;background:#fbfaf6}
+.admin-top>a:last-child{font-size:12px;color:#65766c;text-decoration:none}
+.admin-brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:20px;letter-spacing:2px;color:#203b31;text-decoration:none}
+.admin-brand span,.admin-login-mark{display:grid;place-items:center;background:#203b31;color:#e6c78e;width:38px;height:38px;font-family:Georgia,serif}
+.admin-brand small{font:9px Arial;letter-spacing:2px;color:#a7834b;margin-right:5px}
+.admin-login{width:min(440px,calc(100% - 32px));margin:8vh auto 10vh;padding:42px;background:#fbfaf6;border:1px solid #ded8ca;box-shadow:0 16px 50px #203b310d;text-align:center}
+.admin-login-mark{width:56px;height:56px;margin:0 auto 20px;font-size:26px}
+.admin-kicker{font-size:10px;letter-spacing:2px;color:#a7834b;font-weight:700}
+.admin-login h1,.admin-heading h1{font-size:34px;font-weight:500;margin:10px 0;color:#203b31}
+.admin-login h1 em,.admin-heading h1 em{font-style:normal;color:#a7834b}
+.admin-muted{font-size:12px;color:#788078;line-height:2}
+.admin-login form{margin-top:25px;text-align:right}
+.admin-login label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#56645c}
+.admin-login input{height:46px;padding:0 12px;border:1px solid #ded8ca;background:white;direction:ltr;text-align:left;outline-color:#a7834b}
+.admin-login form button,.admin-logout,.admin-refresh,.admin-action{border:0;cursor:pointer}
+.admin-login form button{margin-top:16px;width:100%;height:46px;background:#203b31;color:#fff;font-weight:700}
+.admin-login form button:disabled{opacity:.5}
+.admin-security{display:block;margin-top:20px;color:#9a8a70;font-size:10px;line-height:2}
+.admin-message{padding:12px 16px;background:#e9e4d8;color:#365044;font-size:12px;margin-top:18px}
+.admin-content{max-width:1180px;margin:55px auto;padding:0 24px;min-height:70vh}
+.admin-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.admin-heading h1{font-size:30px}
+.admin-logout,.admin-refresh{background:#e6dfd1;color:#314b3d;padding:11px 16px;font-size:11px}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.admin-stats article{background:#fbfaf6;border:1px solid #e2dccf;padding:20px;display:flex;flex-direction:column;gap:12px}
+.admin-stats article span{font-size:11px;color:#7a827a}
+.admin-stats article b{font-size:27px;color:#203b31}
+.admin-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.admin-tabs{display:flex;gap:8px}
+.admin-tabs button{background:transparent;border:1px solid #d9d2c4;color:#6d786f;padding:10px 18px;cursor:pointer;font:inherit;font-size:12px}
+.admin-tabs button.selected{background:#203b31;color:white;border-color:#203b31}
+.admin-table-wrap{overflow:auto;background:#fbfaf6;border:1px solid #e2dccf}
+.admin-table{width:100%;border-collapse:collapse;text-align:right;font-size:12px;min-width:650px}
+.admin-table th{background:#eee9df;color:#69746b;font-weight:600}
+.admin-table th,.admin-table td{padding:15px 14px;border-bottom:1px solid #ece7dd}
+.admin-table td small{display:block;color:#9b9b8e;font-size:10px;margin-top:5px}
+.admin-pill{display:inline-block;padding:5px 9px;font-size:10px}
+.admin-pill.active{background:#e0eee5;color:#2e6947}
+.admin-pill.suspended{background:#f3e4df;color:#9a493a}
+.admin-action{background:#e8e1d4;color:#354e40;padding:7px 12px;font-size:10px}
+.admin-product{display:flex;align-items:center;gap:9px;min-width:170px}
+.admin-product img,.admin-product span{width:34px;height:34px;object-fit:cover;background:#e7dfd0;display:grid;place-items:center}
+.admin-empty{text-align:center;padding:30px;color:#8a8c81;font-size:12px}
+.admin-footer{text-align:center;border-top:1px solid #ded8ca;padding:25px;color:#9b927f;font-size:9px;letter-spacing:2px}
+@media(max-width:650px){.admin-login{padding:28px 20px}.admin-content{margin:32px auto;padding:0 14px}.admin-heading{align-items:flex-start;gap:12px}.admin-heading h1{font-size:24px}.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-stats article{padding:14px}.admin-stats article b{font-size:22px}.admin-tabs button{padding:9px 11px}.admin-refresh{padding:9px}}
