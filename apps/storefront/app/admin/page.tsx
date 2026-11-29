@@ -22,7 +22,7 @@ export default function AdminPage() {
   const request = useCallback(async (path: string, options: RequestInit = {}) => {
     const response = await fetch(API + '/admin/' + path, {
       ...options,
-      headers: { 'Content-Type': 'application/json', 'x-admin-key': key, ...(options.headers || {}) },
+      headers: { 'Content-Type': 'application/json', 'x-admin-password': key, ...(options.headers || {}) },
       cache: 'no-store',
     });
     const data = await response.json().catch(() => ({}));
@@ -72,8 +72,8 @@ export default function AdminPage() {
   return <main className="admin-shell" dir="rtl">
     <header className="admin-top"><a href="/" className="admin-brand"><span>N</span> NOVARO <small>ADMIN</small></a><a href="/">العودة إلى المتجر ↗</a></header>
     {!authenticated ? <section className="admin-login">
-      <div className="admin-login-mark">N</div><p className="admin-kicker">NOVARO CONTROL CENTER</p><h1>لوحة <em>الإدارة</em></h1><p className="admin-muted">سجّل الدخول بمفتاح الإدارة السري لمتابعة البائعين والمنتجات.</p>
-      <form onSubmit={login}><label>مفتاح الإدارة<input type="password" autoComplete="off" value={key} onChange={e => setKey(e.target.value)} placeholder="أدخل مفتاح الإدارة" required minLength={32}/></label><button disabled={busy || key.length < 32}>{busy ? 'جارٍ التحقق...' : 'دخول لوحة الإدارة'}</button></form>
+      <div className="admin-login-mark">N</div><p className="admin-kicker">NOVARO CONTROL CENTER</p><h1>لوحة <em>الإدارة</em></h1><p className="admin-muted">سجّل الدخول بكلمة مرور المالك السرية لمتابعة البائعين والمنتجات.</p>
+      <form onSubmit={login}><label>كلمة مرور الإدارة<input type="password" autoComplete="off" value={key} onChange={e => setKey(e.target.value)} placeholder="أدخل كلمة مرور الإدارة" required minLength={32}/></label><button disabled={busy || key.length < 32}>{busy ? 'جارٍ التحقق...' : 'دخول لوحة الإدارة'}</button></form>
       {message && <p className="admin-message" role="status">{message}</p>}<small className="admin-security">المفتاح لا يُحفظ في المتصفح. لا تشاركه مع أي شخص.</small>
     </section> : <section className="admin-content">
       <div className="admin-heading"><div><p className="admin-kicker">NOVARO CONTROL CENTER</p><h1>مرحبًا بك في <em>الإدارة</em></h1><p className="admin-muted">إدارة حسابات المشتركين والبائعين والإعلانات المنشورة على المنصة.</p></div><button className="admin-logout" onClick={logout}>تسجيل الخروج</button></div>
