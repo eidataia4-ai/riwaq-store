@@ -64,6 +64,10 @@ export class MarketplaceController {
     }
     const category = await this.prisma.category.findUnique({ where: { id: categoryId } });
     if (!category || !category.isActive) throw new BadRequestException('القسم غير متاح.');
+    const listingText = [name, String(body?.description || ''), category.name].join(' ');
+    if (restrictedListingPattern.test(listingText)) {
+      throw new BadRequestException('هذا النوع من المنتجات غير مسموح بعرضه على المنصة.');
+    }
     const slug = slugify(name) + '-' + randomBytes(4).toString('hex');
     const sku = 'NV-' + randomBytes(6).toString('hex').toUpperCase();
     const imageUrls = Array.isArray(body?.images) ? body.images.slice(0, 8).filter((v: unknown) => typeof v === 'string' && /^https:\/\//i.test(v)) : [];
