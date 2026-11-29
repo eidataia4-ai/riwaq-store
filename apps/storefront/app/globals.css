@@ -138,3 +138,20 @@ button{cursor:pointer}
 .seller-art-card b{font-size:25px}.seller-art-card small{font-size:11px;color:#777}
 .seller-status{padding:12px;background:#e9e1d3;border-right:3px solid var(--gold);font-size:12px!important}
 @media(max-width:600px){.marketplace-visual{min-height:290px}.marketplace-orbit{width:245px;height:245px}.orbit-two{width:330px;height:330px}.marketplace-core{width:135px;height:135px}.marketplace-core b{font-size:55px}.marketplace-chip{padding:8px 12px;font-size:10px}.marketplace-empty{padding:38px 16px}.marketplace-empty h3{font-size:16px}}
+
+
+/* Live catalog and seller onboarding */
+.seller-panel{background:#f5f1e8}
+.seller-forms{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.seller-form{background:#fbf9f4;border:1px solid var(--line);padding:25px;display:flex;flex-direction:column;gap:13px}
+.seller-form h3{margin:0 0 5px;color:var(--green);font-size:17px}
+.seller-form label{display:flex;flex-direction:column;gap:6px;color:#666;font-size:11px}
+.seller-form input,.seller-form select,.seller-form textarea{width:100%;border:1px solid #ddd4c5;background:#fff;padding:11px 12px;color:var(--ink);font:inherit;font-size:12px;border-radius:2px;outline-color:var(--gold)}
+.seller-form textarea{resize:vertical}
+.seller-form button:disabled{opacity:.55;cursor:not-allowed}
+.seller-key{margin-top:20px;padding:18px;background:#e9e1d3;display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--green);font-size:12px}
+.seller-key code{flex-basis:100%;overflow-wrap:anywhere;background:#fff;padding:12px;direction:ltr;text-align:left}
+.seller-key .button{margin:0}
+.seller-warning{font-size:11px;color:#8a6c3c;line-height:1.9}
+.product-placeholder{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#e8dfcf,#c9b58f);color:#365044;font-family:Georgia,serif;font-size:28px;letter-spacing:5px}
+@media(max-width:650px){.seller-forms{grid-template-columns:1fr}.seller-form{padding:18px}}
